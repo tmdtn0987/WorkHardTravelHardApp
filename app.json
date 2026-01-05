@@ -23,7 +23,23 @@
       "edgeToEdgeEnabled": true
     },
     "web": {
+      "output": "static",
+      "bundler": "metro",
       "favicon": "./assets/favicon.png"
+    },
+    "experiments": {
+      "baseUrl": "/WorkHardTravelHardApp"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "889c893c-6415-49b4-8d5a-c59e4a81905e"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/889c893c-6415-49b4-8d5a-c59e4a81905e"
     }
   }
 }

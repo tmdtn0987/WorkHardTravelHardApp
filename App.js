@@ -7,6 +7,7 @@ import {
   TextInput,
   ScrollView,
   Alert,
+  Platform,
 } from "react-native";
 import { theme } from "./colors";
 import { useEffect, useState } from "react";
@@ -32,7 +33,9 @@ export default function App() {
   const loadScreen = async () => {
     try {
       const lastScreen = await AsyncStorage.getItem(STORAGE_KEY_SCREEN);
-      setWorking(JSON.parse(lastScreen));
+      if (s) {
+        setWorking(JSON.parse(lastScreen));
+      }
     } catch (e) {}
   };
   const travel = async () => {
@@ -53,7 +56,9 @@ export default function App() {
   const loadToDos = async () => {
     try {
       const s = await AsyncStorage.getItem(STORAGE_KEY_TODO);
-      setToDos(JSON.parse(s));
+      if (s) {
+        setToDos(JSON.parse(s));
+      }
     } catch (e) {}
   };
   const addToDo = async () => {
@@ -66,18 +71,28 @@ export default function App() {
     setText("");
   };
   const deleteToDo = async (key) => {
-    Alert.alert("Delete To Do", "Are you sure?", [
-      {
-        text: "I'm sure",
-        onPress: () => {
-          const newToDos = { ...toDos };
-          delete newToDos[key];
-          setToDos(newToDos);
-          saveToDos(newToDos);
+    if (Platform.OS === "web") {
+      const ok = confirm("Do you want to delete this To Do?");
+      if (ok) {
+        const newToDos = { ...toDos };
+        delete newToDos[key];
+        setToDos(newToDos);
+        saveToDos(newToDos);
+      }
+    } else {
+      Alert.alert("Delete To Do", "Are you sure?", [
+        {
+          text: "I'm sure",
+          onPress: () => {
+            const newToDos = { ...toDos };
+            delete newToDos[key];
+            setToDos(newToDos);
+            saveToDos(newToDos);
+          },
         },
-      },
-      { text: "Cancel" },
-    ]);
+        { text: "Cancel" },
+      ]);
+    }
   };
   return (
     <View style={styles.container}>
